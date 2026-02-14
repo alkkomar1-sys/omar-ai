@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استوديو الذكاء الاصطناعي للتصميم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .service-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        /* AI Generator Section */
+        .ai-generator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 20px;
+            color: white;
+        }
+
+        .generator-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .generate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .result-area {
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            min-height: 200px;
+            display: none;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: #f5f7fa;
+            padding: 80px 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🎨 AI Design Studio</div>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#generator">المولد</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>مرحباً بك في استوديو التصميم بالذكاء الاصطناعي</h1>
+        <p>صمم لوغوهات احترافية وتصاميم جرافيك مذهلة بقوة الذكاء الاصطناعي</p>
+        <a href="#generator" class="cta-button">ابدأ التصميم الآن</a>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>تصميم اللوغوهات</h3>
+                    <p>صمم لوغو احترافي لعلامتك التجارية باستخدام الذكاء الاصطناعي في ثوانٍ</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🖼️</div>
+                    <h3>تصميم جرافيك</h3>
+                    <p>إنشاء تصاميم جرافيك مبتكرة للسوشيال ميديا والإعلانات</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>توليد الصور</h3>
+                    <p>توليد صور فنية وإبداعية من خلال وصف نصي بسيط</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✏️</div>
+                    <h3>تحرير الصور</h3>
+                    <p>تحسين وتعديل الصور باستخدام أدوات الذكاء الاصطناعي المتقدمة</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌈</div>
+                    <h3>تنسيق الألوان</h3>
+                    <p>اختيار وتنسيق الألوان المثالية لتصميمك تلقائياً</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>تصميم فوري</h3>
+                    <p>احصل على تصميمك في ثوانٍ معدودة بجودة عالية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Generator Section -->
+    <section class="ai-generator" id="generator">
+        <div class="container">
+            <h2 class="section-title">مولد التصميم بالذكاء الاصطناعي</h2>
+            <div class="generator-box">
+                <form id="designForm">
+                    <div class="input-group">
+                        <label for="designType">نوع التصميم:</label>
+                        <select id="designType">
+                            <option value="logo">لوغو</option>
+                            <option value="poster">بوستر</option>
+                            <option value="banner">بانر</option>
+                            <option value="social">سوشيال ميديا</option>
+                            <option value="illustration">رسم توضيحي</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="description">وصف التصميم:</label>
+                        <textarea id="description" placeholder="مثال: لوغو لشركة تقنية حديثة بألوان الأزرق والأبيض مع شعار يرمز للابتكار"></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="style">النمط:</label>
+                        <select id="style">
+                            <option value="modern">عصري</option>
+                            <option value="minimalist">بسيط</option>
+                            <option value="vintage">كلاسيكي</option>
+                            <option value="abstract">تجريدي</option>
+                            <option value="3d">ثلاثي الأبعاد</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="colors">الألوان المفضلة:</label>
+                        <input type="text" id="colors" placeholder="مثال: أزرق، أبيض، ذهبي">
+                    </div>
+                    
+                    <button type="button" class="generate-btn" onclick="generateDesign()">
+                        🎨 توليد التصميم
+                    </button>
+                </form>
+                
+                <div class="result-area" id="resultArea">
+                    <h3 style="margin-bottom: 20px;">✨ تم إنشاء تصميمك!</h3>
+                    <p id="resultText"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">معرض الأعمال</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                    لوغو 1
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                    لوغو 2
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                    لوغو 3
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                    لوغو 4
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                    بوستر 1
+                </div>
+                <div class="gallery-item" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">
+                    بوستر 2
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>استوديو التصميم بالذكاء الاصطناعي</h3>
+            <p>نصمم المستقبل بقوة الذكاء الاصطناعي</p>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">📷</a>
+                <a href="#">🐦</a>
+                <a href="#">💼</a>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.7;">© 2024 جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        function generateDesign() {
+            const designType = document.getElementById('designType').value;
+            const description = document.getElementById('description').value;
+            const style = document.getElementById('style').value;
+            const colors = document.getElementById('colors').value;
+            
+            if (!description) {
+                alert('الرجاء إدخال وصف للتصميم');
+                return;
+            }
+            
+            const resultArea = document.getElementById('resultArea');
+            const resultText = document.getElementById('resultText');
+            
+            resultText.innerHTML = `
+                <strong>نوع التصميم:</strong> ${designType}<br>
+                <strong>الوصف:</strong> ${description}<br>
+                <strong>النمط:</strong> ${style}<br>
+                <strong>الألوان:</strong> ${colors || 'تلقائي'}<br><br>
+                <em>جاري معالجة طلبك... سيتم إنشاء التصميم قريباً!</em><br>
+                <small>ملاحظة: هذا عرض توضيحي. للحصول على تصميمات حقيقية، يجب ربط الموقع بـ API للذكاء الاصطناعي مثل DALL-E أو Midjourney</small>
+            `;
+            
+            resultArea.style.display = 'block';
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
